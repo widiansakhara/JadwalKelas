@@ -52,8 +52,8 @@ class JadwalPelajaranConflictTest extends TestCase
         $this->mapel1 = MataPelajaran::create(['kode_mapel' => 'MAT01', 'nama_mapel' => 'Matematika Wajib', 'jam_per_minggu' => 4]);
         $this->mapel2 = MataPelajaran::create(['kode_mapel' => 'FIS01', 'nama_mapel' => 'Fisika', 'jam_per_minggu' => 3]);
 
-        $this->ruang1 = Ruang::create(['kode_ruang' => 'R-101', 'nama_ruang' => 'Ruang 101', 'jenis' => 'Teori', 'kapasitas' => 36]);
-        $this->ruang2 = Ruang::create(['kode_ruang' => 'R-102', 'nama_ruang' => 'Ruang 102', 'jenis' => 'Teori', 'kapasitas' => 36]);
+        $this->ruang1 = Ruang::create(['kode_ruang' => 'R-101', 'nama_ruang' => 'Ruang 101', 'jenis' => 'Kelas', 'kapasitas' => 36]);
+        $this->ruang2 = Ruang::create(['kode_ruang' => 'R-102', 'nama_ruang' => 'Ruang 102', 'jenis' => 'Kelas', 'kapasitas' => 36]);
 
         $this->jam1 = JamPelajaran::create(['jam_ke' => 1, 'jam_mulai' => '07:00:00', 'jam_selesai' => '07:45:00']);
         $this->jam2 = JamPelajaran::create(['jam_ke' => 2, 'jam_mulai' => '07:45:00', 'jam_selesai' => '08:30:00']);

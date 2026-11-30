@@ -78,16 +78,16 @@ class DatabaseSeeder extends Seeder
 
         // 4. Ruang Kelas & Laboratorium
         $ruangData = [
-            ['kode_ruang' => 'R-7A',    'nama_ruang' => 'Ruang Kelas VII-A',      'jenis' => 'Teori',        'kapasitas' => 32],
-            ['kode_ruang' => 'R-7B',    'nama_ruang' => 'Ruang Kelas VII-B',      'jenis' => 'Teori',        'kapasitas' => 32],
-            ['kode_ruang' => 'R-7C',    'nama_ruang' => 'Ruang Kelas VII-C',      'jenis' => 'Teori',        'kapasitas' => 32],
-            ['kode_ruang' => 'R-8A',    'nama_ruang' => 'Ruang Kelas VIII-A',     'jenis' => 'Teori',        'kapasitas' => 32],
-            ['kode_ruang' => 'R-8B',    'nama_ruang' => 'Ruang Kelas VIII-B',     'jenis' => 'Teori',        'kapasitas' => 32],
-            ['kode_ruang' => 'R-8C',    'nama_ruang' => 'Ruang Kelas VIII-C',     'jenis' => 'Teori',        'kapasitas' => 32],
-            ['kode_ruang' => 'R-9A',    'nama_ruang' => 'Ruang Kelas IX-A',       'jenis' => 'Teori',        'kapasitas' => 32],
-            ['kode_ruang' => 'R-9B',    'nama_ruang' => 'Ruang Kelas IX-B',       'jenis' => 'Teori',        'kapasitas' => 32],
-            ['kode_ruang' => 'R-9C',    'nama_ruang' => 'Ruang Kelas IX-C',       'jenis' => 'Teori',        'kapasitas' => 32],
-            ['kode_ruang' => 'R-9D',    'nama_ruang' => 'Ruang Kelas IX-D',       'jenis' => 'Teori',        'kapasitas' => 32],
+            ['kode_ruang' => 'R-7A',    'nama_ruang' => 'Ruang Kelas VII-A',      'jenis' => 'Kelas',        'kapasitas' => 32],
+            ['kode_ruang' => 'R-7B',    'nama_ruang' => 'Ruang Kelas VII-B',      'jenis' => 'Kelas',        'kapasitas' => 32],
+            ['kode_ruang' => 'R-7C',    'nama_ruang' => 'Ruang Kelas VII-C',      'jenis' => 'Kelas',        'kapasitas' => 32],
+            ['kode_ruang' => 'R-8A',    'nama_ruang' => 'Ruang Kelas VIII-A',     'jenis' => 'Kelas',        'kapasitas' => 32],
+            ['kode_ruang' => 'R-8B',    'nama_ruang' => 'Ruang Kelas VIII-B',     'jenis' => 'Kelas',        'kapasitas' => 32],
+            ['kode_ruang' => 'R-8C',    'nama_ruang' => 'Ruang Kelas VIII-C',     'jenis' => 'Kelas',        'kapasitas' => 32],
+            ['kode_ruang' => 'R-9A',    'nama_ruang' => 'Ruang Kelas IX-A',       'jenis' => 'Kelas',        'kapasitas' => 32],
+            ['kode_ruang' => 'R-9B',    'nama_ruang' => 'Ruang Kelas IX-B',       'jenis' => 'Kelas',        'kapasitas' => 32],
+            ['kode_ruang' => 'R-9C',    'nama_ruang' => 'Ruang Kelas IX-C',       'jenis' => 'Kelas',        'kapasitas' => 32],
+            ['kode_ruang' => 'R-9D',    'nama_ruang' => 'Ruang Kelas IX-D',       'jenis' => 'Kelas',        'kapasitas' => 32],
             ['kode_ruang' => 'LAB-KOM', 'nama_ruang' => 'Laboratorium Komputer',  'jenis' => 'Laboratorium', 'kapasitas' => 36],
             ['kode_ruang' => 'LAB-IPA', 'nama_ruang' => 'Laboratorium IPA',       'jenis' => 'Laboratorium', 'kapasitas' => 36],
         ];

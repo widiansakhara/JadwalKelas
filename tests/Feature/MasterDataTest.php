@@ -20,8 +20,8 @@ class MasterDataTest extends TestCase
     {
         $response = $this->post(route('ruang.store'), [
             'kode_ruang' => 'R-201',
-            'nama_ruang' => 'Ruang Teori 201',
-            'jenis'      => 'Teori',
+            'nama_ruang' => 'Ruang Kelas 201',
+            'jenis'      => 'Kelas',
             'kapasitas'  => 36,
         ]);
 
@@ -35,7 +35,7 @@ class MasterDataTest extends TestCase
         $kelas = Kelas::create(['nama_kelas' => 'X-IPA-1', 'tingkat' => 'X', 'jurusan' => 'MIPA']);
         $guru = Guru::create(['nip' => '198001012005011001', 'nama' => 'Budi Santoso', 'email' => 'budi@sekolah.sch.id', 'no_hp' => '081234567891']);
         $mapel = MataPelajaran::create(['kode_mapel' => 'MAT01', 'nama_mapel' => 'Matematika', 'jam_per_minggu' => 4]);
-        $ruang = Ruang::create(['kode_ruang' => 'R-101', 'nama_ruang' => 'Ruang 101', 'jenis' => 'Teori', 'kapasitas' => 36]);
+        $ruang = Ruang::create(['kode_ruang' => 'R-101', 'nama_ruang' => 'Ruang 101', 'jenis' => 'Kelas', 'kapasitas' => 36]);
         $jam = JamPelajaran::create(['jam_ke' => 1, 'jam_mulai' => '07:00:00', 'jam_selesai' => '07:45:00']);
 
         JadwalPelajaran::create([
@@ -73,7 +73,7 @@ class MasterDataTest extends TestCase
         $kelas = Kelas::create(['nama_kelas' => 'X-IPA-1', 'tingkat' => 'X', 'jurusan' => 'MIPA']);
         $guru = Guru::create(['nip' => '198001012005011001', 'nama' => 'Budi Santoso', 'email' => 'budi@sekolah.sch.id', 'no_hp' => '081234567891']);
         $mapel = MataPelajaran::create(['kode_mapel' => 'MAT01', 'nama_mapel' => 'Matematika', 'jam_per_minggu' => 4]);
-        $ruang = Ruang::create(['kode_ruang' => 'R-101', 'nama_ruang' => 'Ruang 101', 'jenis' => 'Teori', 'kapasitas' => 36]);
+        $ruang = Ruang::create(['kode_ruang' => 'R-101', 'nama_ruang' => 'Ruang 101', 'jenis' => 'Kelas', 'kapasitas' => 36]);
         $jam = JamPelajaran::create(['jam_ke' => 1, 'jam_mulai' => '07:00:00', 'jam_selesai' => '07:45:00']);
 
         JadwalPelajaran::create([
