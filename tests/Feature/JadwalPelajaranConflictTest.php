@@ -14,6 +14,7 @@ use App\Models\LogBentrok;
 use App\Models\MataPelajaran;
 use App\Models\Ruang;
 use App\Models\TahunAjaran;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -36,6 +37,8 @@ class JadwalPelajaranConflictTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        $this->actingAs(User::factory()->create());
 
         $this->ta = TahunAjaran::create([
             'tahun' => '2024/2025',

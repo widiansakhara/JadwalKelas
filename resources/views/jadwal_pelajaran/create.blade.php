@@ -7,9 +7,15 @@
     <div class="flex items-center justify-between">
         <div>
             <h2 class="text-2xl font-extrabold text-slate-800 tracking-tight">Input Jadwal Pelajaran</h2>
-            <p class="text-sm text-slate-500 mt-1">Sistem otomatis mendeteksi bentrok jadwal guru, ruang, dan kelas saat Anda menyimpan.</p>
+            <p class="text-sm text-slate-500 mt-1">
+                @if($isGuru)
+                    Jadwal akan langsung ditambahkan jika tidak bentrok. Anda hanya dapat memilih mata pelajaran yang diampu.
+                @else
+                    Sistem otomatis mendeteksi bentrok jadwal guru, ruang, dan kelas saat Anda menyimpan.
+                @endif
+            </p>
         </div>
-        <a href="{{ route('jadwal-pelajaran.index', ['id_tahun_ajaran' => $prefill['id_tahun_ajaran'], 'id_kelas' => $prefill['id_kelas']]) }}" class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+        <a href="{{ $isGuru ? route('jadwal-guru.index') : route('jadwal-pelajaran.index', ['id_tahun_ajaran' => $prefill['id_tahun_ajaran'], 'id_kelas' => $prefill['id_kelas']]) }}" class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
             <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali ke Matriks
         </a>
     </div>
@@ -95,6 +101,7 @@
             </div>
 
             <!-- Guru Pengajar -->
+            @if(!$isGuru)
             <div>
                 <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Guru Pengajar <span class="text-red-500">*</span></label>
                 <select name="id_guru" id="select_guru" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
@@ -111,6 +118,14 @@
                 </select>
                 <p id="guru_filter_hint" class="text-[11px] text-slate-400 mt-1">Sistem otomatis menolak jika guru sudah memiliki jadwal di kelas lain pada jam yang sama.</p>
             </div>
+            @else
+            <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Guru Pengajar</label>
+                <div class="px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-700">
+                    {{ $guru->nama }}
+                </div>
+            </div>
+            @endif
 
             <!-- Ruang Kelas / Lab -->
             <div>
@@ -126,7 +141,7 @@
             </div>
 
             <div class="pt-4 border-t border-slate-100 flex items-center justify-end space-x-3">
-                <a href="{{ route('jadwal-pelajaran.index', ['id_tahun_ajaran' => $prefill['id_tahun_ajaran'], 'id_kelas' => $prefill['id_kelas']]) }}" class="px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition">Batal</a>
+                <a href="{{ $isGuru ? route('jadwal-guru.index') : route('jadwal-pelajaran.index', ['id_tahun_ajaran' => $prefill['id_tahun_ajaran'], 'id_kelas' => $prefill['id_kelas']]) }}" class="px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition">Batal</a>
                 <button type="submit" class="px-5 py-2.5 text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white rounded-xl shadow-md shadow-teal-600/20 transition">
                     <i class="fa-solid fa-save mr-1.5"></i> Simpan & Cek Bentrok
                 </button>

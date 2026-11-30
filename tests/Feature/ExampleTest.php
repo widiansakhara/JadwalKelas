@@ -18,6 +18,6 @@ class ExampleTest extends TestCase
         $response->assertRedirect(route('dashboard'));
 
         $dashboardResponse = $this->get(route('dashboard'));
-        $dashboardResponse->assertStatus(200);
+        $dashboardResponse->assertRedirect(route('login'));
     }
 }

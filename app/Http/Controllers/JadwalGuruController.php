@@ -13,8 +13,11 @@ class JadwalGuruController extends Controller
 {
     public function index(Request $request): View
     {
-        $guruList = Guru::orderBy('nama')->get();
-        $idGuru = $request->query('id_guru', $guruList->first()?->id_guru);
+        $isGuru = $request->user()->role === 'guru';
+        $guruList = $isGuru
+            ? Guru::where('id_guru', $request->user()->id_guru)->get()
+            : Guru::orderBy('nama')->get();
+        $idGuru = $isGuru ? $request->user()->id_guru : $request->query('id_guru', $guruList->first()?->id_guru);
 
         $tahunList = TahunAjaran::orderByDesc('tahun')->get();
         $tahunAktif = TahunAjaran::where('status_aktif', true)->first() ?? $tahunList->first();
@@ -67,8 +70,11 @@ class JadwalGuruController extends Controller
 
     public function cetak(Request $request): View
     {
-        $guruList = Guru::orderBy('nama')->get();
-        $idGuru = $request->query('id_guru', $guruList->first()?->id_guru);
+        $isGuru = $request->user()->role === 'guru';
+        $guruList = $isGuru
+            ? Guru::where('id_guru', $request->user()->id_guru)->get()
+            : Guru::orderBy('nama')->get();
+        $idGuru = $isGuru ? $request->user()->id_guru : $request->query('id_guru', $guruList->first()?->id_guru);
 
         $tahunList = TahunAjaran::orderByDesc('tahun')->get();
         $tahunAktif = TahunAjaran::where('status_aktif', true)->first() ?? $tahunList->first();
@@ -110,4 +116,3 @@ class JadwalGuruController extends Controller
         ));
     }
 }
-

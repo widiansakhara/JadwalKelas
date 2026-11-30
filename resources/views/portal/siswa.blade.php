@@ -32,9 +32,27 @@
             </div>
 
             <div class="flex items-center space-x-3">
-                <a href="{{ route('dashboard') }}" class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition">
-                    <i class="fa-solid fa-gauge mr-1.5 text-teal-600"></i> Panel Admin
-                </a>
+                @auth
+                    @if(auth()->user()->role === 'admin')
+                        <a href="{{ route('dashboard') }}" class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition">
+                            <i class="fa-solid fa-gauge mr-1.5 text-teal-600"></i> Panel Admin
+                        </a>
+                    @elseif(auth()->user()->role === 'guru')
+                        <a href="{{ route('jadwal-guru.index') }}" class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition">
+                            <i class="fa-solid fa-user-clock mr-1.5 text-teal-600"></i> Jadwal Saya
+                        </a>
+                    @endif
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-200 transition">
+                            <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5 text-teal-600"></i> Login
+                    </a>
+                @endauth
             </div>
         </div>
     </header>

@@ -9,6 +9,7 @@ use App\Models\Kelas;
 use App\Models\MataPelajaran;
 use App\Models\Ruang;
 use App\Models\TahunAjaran;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -18,6 +19,8 @@ class RoutesTest extends TestCase
 
     public function test_all_get_routes_render_successfully(): void
     {
+        $this->actingAs(User::factory()->create());
+
         $ta = TahunAjaran::create(['tahun' => '2024/2025', 'semester' => 'Ganjil', 'status_aktif' => true]);
         $kelas = Kelas::create(['nama_kelas' => 'X-IPA-1', 'tingkat' => 'X', 'jurusan' => 'MIPA']);
         $guru = Guru::create(['nip' => '198001012005011001', 'nama' => 'Budi Santoso', 'email' => 'budi@sekolah.sch.id', 'no_hp' => '081234567891']);

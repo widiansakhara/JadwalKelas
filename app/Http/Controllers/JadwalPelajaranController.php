@@ -12,6 +12,7 @@ use App\Models\TahunAjaran;
 use App\Services\ConflictDetectionService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class JadwalPelajaranController extends Controller
@@ -83,11 +84,23 @@ class JadwalPelajaranController extends Controller
 
     public function create(Request $request): View
     {
-        $tahunList = TahunAjaran::orderByDesc('tahun')->get();
-        $tahunAktif = TahunAjaran::where('status_aktif', true)->first();
+        $isGuru = $request->user()->role === 'guru';
+        $guru = $isGuru ? $request->user()->guru : null;
+        abort_if($isGuru && ! $guru, 403);
+
+        $tahunList = $isGuru
+            ? TahunAjaran::where('status_aktif', true)->orderByDesc('tahun')->get()
+            : TahunAjaran::orderByDesc('tahun')->get();
+        $tahunAktif = $isGuru
+            ? $tahunList->first()
+            : TahunAjaran::where('status_aktif', true)->first();
         $kelasList = Kelas::orderBy('tingkat')->orderBy('nama_kelas')->get();
-        $mapelList = MataPelajaran::orderBy('nama_mapel')->get();
-        $guruList = Guru::with('mataPelajaran')->orderBy('nama')->get();
+        $mapelList = $isGuru
+            ? $guru->mataPelajaran()->orderBy('nama_mapel')->get()
+            : MataPelajaran::orderBy('nama_mapel')->get();
+        $guruList = $isGuru
+            ? collect([$guru->load('mataPelajaran')])
+            : Guru::with('mataPelajaran')->orderBy('nama')->get();
         $ruangList = Ruang::orderBy('kode_ruang')->get();
         $jamList = JamPelajaran::orderBy('jam_ke')->get();
         $hariList = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -107,21 +120,40 @@ class JadwalPelajaranController extends Controller
             'ruangList',
             'jamList',
             'hariList',
-            'prefill'
+            'prefill',
+            'isGuru',
+            'guru'
         ));
     }
 
     public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'id_tahun_ajaran' => 'required|exists:tahun_ajaran,id_tahun_ajaran',
+        $isGuru = $request->user()->role === 'guru';
+        $guru = $isGuru ? $request->user()->guru : null;
+        abort_if($isGuru && ! $guru, 403);
+
+        $rules = [
+            'id_tahun_ajaran' => $isGuru
+                ? ['required', Rule::exists('tahun_ajaran', 'id_tahun_ajaran')->where('status_aktif', true)]
+                : 'required|exists:tahun_ajaran,id_tahun_ajaran',
             'id_kelas'        => 'required|exists:kelas,id_kelas',
-            'id_mapel'        => 'required|exists:mata_pelajaran,id_mapel',
-            'id_guru'         => 'required|exists:guru,id_guru',
+            'id_mapel'        => $isGuru
+                ? ['required', Rule::exists('guru_mapel', 'id_mapel')->where('id_guru', $guru->id_guru)]
+                : 'required|exists:mata_pelajaran,id_mapel',
             'id_ruang'        => 'required|exists:ruang,id_ruang',
             'id_jam'          => 'required|exists:jam_pelajaran,id_jam',
             'hari'            => 'required|in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu',
-        ]);
+        ];
+
+        if (! $isGuru) {
+            $rules['id_guru'] = 'required|exists:guru,id_guru';
+        }
+
+        $validated = $request->validate($rules);
+
+        if ($isGuru) {
+            $validated['id_guru'] = $guru->id_guru;
+        }
 
         // AUTOMATIC CONFLICT DETECTION (Deteksi Bentrok Otomatis)
         $konflik = $this->conflictService->cekSemuaJadwalPelajaran($validated);
@@ -131,6 +163,11 @@ class JadwalPelajaranController extends Controller
         }
 
         JadwalPelajaran::create($validated);
+
+        if ($isGuru) {
+            return redirect()->route('jadwal-guru.index')
+                ->with('success', 'Jadwal mengajar berhasil ditambahkan.');
+        }
 
         return redirect()->route('jadwal-pelajaran.index', [
             'id_tahun_ajaran' => $validated['id_tahun_ajaran'],

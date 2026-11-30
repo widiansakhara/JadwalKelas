@@ -69,6 +69,7 @@
 
         <!-- Navigation Menu -->
         <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto text-sm">
+            @if(auth()->user()->role === 'admin')
             <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Utama</div>
             <a href="{{ route('dashboard') }}" class="flex items-center px-3 py-2.5 rounded-xl font-semibold transition {{ request()->routeIs('dashboard') ? 'bg-teal-600 text-white shadow-md border-l-4 border-teal-300' : 'hover:bg-slate-800 text-slate-300 hover:text-white' }}">
                 <i class="fa-solid fa-gauge w-5 mr-3 text-center"></i> Dashboard
@@ -126,6 +127,17 @@
                     <span class="bg-red-500/20 text-red-400 text-xs px-2 py-0.5 rounded-full font-bold border border-red-500/30">{{ $countBentrok }}</span>
                 @endif
             </a>
+            @elseif(auth()->user()->role === 'guru')
+                <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Jadwal</div>
+                <a href="{{ route('jadwal-guru.index') }}" class="flex items-center px-3 py-2.5 rounded-xl font-semibold transition {{ request()->routeIs('jadwal-guru.*') ? 'bg-teal-600 text-white shadow-md border-l-4 border-teal-300' : 'hover:bg-slate-800 text-slate-300 hover:text-white' }}">
+                    <i class="fa-solid fa-user-clock w-5 mr-3 text-center"></i> Jadwal Mengajar Saya
+                </a>
+            @else
+                <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Portal</div>
+                <a href="{{ route('portal.siswa') }}" class="flex items-center px-3 py-2.5 rounded-xl font-semibold transition hover:bg-slate-800 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-graduation-cap w-5 mr-3 text-center"></i> Portal Siswa
+                </a>
+            @endif
         </nav>
 
         <!-- Sidebar Footer -->
@@ -161,24 +173,36 @@
                     <i class="fa-solid fa-graduation-cap mr-1.5 text-emerald-600"></i> Portal Siswa & Wali Murid
                 </a>
 
-                <form action="{{ route('log-bentrok.pindai') }}" method="POST" class="inline">
-                    @csrf
-                    <button type="submit" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-300 hover:bg-amber-100 transition shadow-xs" title="Pindai seluruh jadwal untuk mengecek bentrok otomatis">
-                        <i class="fa-solid fa-radar mr-1.5 text-amber-600"></i> Pindai Bentrok Sistem
-                    </button>
-                </form>
+                @if(auth()->user()->role === 'admin')
+                    <form action="{{ route('log-bentrok.pindai') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-300 hover:bg-amber-100 transition shadow-xs" title="Pindai seluruh jadwal untuk mengecek bentrok otomatis">
+                            <i class="fa-solid fa-radar mr-1.5 text-amber-600"></i> Pindai Bentrok Sistem
+                        </button>
+                    </form>
+                @endif
 
                 <div class="h-6 w-[1px] bg-slate-200"></div>
 
-                <div class="flex items-center space-x-2">
-                    <div class="w-8 h-8 rounded-full bg-teal-600 flex items-center justify-center font-bold text-white text-xs shadow-xs">
-                        MH
+                @auth
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 rounded-full bg-teal-600 flex items-center justify-center font-bold text-white text-xs shadow-xs">
+                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                        </div>
+                        <div class="leading-tight">
+                            <span class="block text-xs font-bold text-slate-800">{{ auth()->user()->name }}</span>
+                            <span class="block text-[10px] text-teal-600 font-medium">{{ ucfirst(auth()->user()->role) }}</span>
+                        </div>
                     </div>
-                    <div class="leading-tight">
-                        <span class="block text-xs font-bold text-slate-800">Admin Akademik</span>
-                        <span class="block text-[10px] text-teal-600 font-medium">Siwatu Wonosobo</span>
-                    </div>
-                </div>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-red-700 transition">
+                            <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="text-xs font-semibold text-teal-700 hover:underline">Login Admin</a>
+                @endauth
             </div>
         </header>
 

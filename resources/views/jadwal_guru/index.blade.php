@@ -11,10 +11,15 @@
             <p class="text-sm text-slate-500 mt-1">Pantau distribusi beban mengajar dan jadwal mingguan per guru.</p>
         </div>
         @if($guruTerpilih)
-            <div>
+            <div class="flex items-center gap-2">
                 <a href="{{ route('jadwal-guru.cetak', ['id_guru' => $idGuru, 'id_tahun_ajaran' => $idTahunAjaran]) }}" target="_blank" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm shadow-sm transition">
                     <i class="fa-solid fa-print mr-2 text-slate-500"></i> Cetak Jadwal Guru
                 </a>
+                @if(auth()->user()->role === 'guru')
+                    <a href="{{ route('jadwal-pelajaran.create') }}" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition">
+                        <i class="fa-solid fa-plus mr-2"></i> Tambah Jadwal
+                    </a>
+                @endif
             </div>
         @endif
     </div>
@@ -35,6 +40,7 @@
             </div>
 
             <!-- Pilih Guru -->
+            @if(auth()->user()->role === 'admin')
             <div>
                 <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Pilih Guru</label>
                 <select name="id_guru" onchange="this.form.submit()" class="text-xs py-2 px-3 rounded-xl border border-slate-200 font-semibold text-teal-800 bg-teal-50/50 focus:outline-none focus:ring-2 focus:ring-teal-500">
@@ -45,6 +51,7 @@
                     @endforeach
                 </select>
             </div>
+            @endif
         </form>
 
         @if($guruTerpilih)
