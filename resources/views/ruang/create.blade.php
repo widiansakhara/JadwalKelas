@@ -32,7 +32,6 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jenis Ruang <span class="text-red-500">*</span></label>
                     <select name="jenis" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                        <option value="Teori" {{ old('jenis') == 'Teori' ? 'selected' : '' }}>Teori / Kelas</option>
                         <option value="Laboratorium" {{ old('jenis') == 'Laboratorium' ? 'selected' : '' }}>Laboratorium</option>
                         <option value="Aula" {{ old('jenis') == 'Aula' ? 'selected' : '' }}>Aula / Gedung Serbaguna</option>
                         <option value="Perpustakaan" {{ old('jenis') == 'Perpustakaan' ? 'selected' : '' }}>Perpustakaan</option>
