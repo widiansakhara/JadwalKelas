@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kelas;
+use App\Models\Ruang;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -11,13 +12,14 @@ class KelasController extends Controller
 {
     public function index(): View
     {
-        $kelasList = Kelas::orderBy('tingkat')->orderBy('nama_kelas')->get();
+        $kelasList = Kelas::with('ruang')->orderBy('tingkat')->orderBy('nama_kelas')->get();
         return view('kelas.index', compact('kelasList'));
     }
 
     public function create(): View
     {
-        return view('kelas.create');
+        $ruangList = Ruang::where('jenis', 'Kelas')->orderBy('kode_ruang')->get();
+        return view('kelas.create', compact('ruangList'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -26,6 +28,7 @@ class KelasController extends Controller
             'nama_kelas' => 'required|string|max:20',
             'tingkat'    => 'required|string|max:5',
             'jurusan'    => 'required|string|max:30',
+            'id_ruang'   => 'nullable|exists:ruang,id_ruang',
         ]);
 
         Kelas::create($validated);
@@ -36,7 +39,8 @@ class KelasController extends Controller
     public function edit(Kelas $kela): View
     {
         $kelas = $kela;
-        return view('kelas.edit', compact('kelas'));
+        $ruangList = Ruang::where('jenis', 'Kelas')->orderBy('kode_ruang')->get();
+        return view('kelas.edit', compact('kelas', 'ruangList'));
     }
 
     public function update(Request $request, Kelas $kela): RedirectResponse
@@ -45,6 +49,7 @@ class KelasController extends Controller
             'nama_kelas' => 'required|string|max:20',
             'tingkat'    => 'required|string|max:5',
             'jurusan'    => 'required|string|max:30',
+            'id_ruang'   => 'nullable|exists:ruang,id_ruang',
         ]);
 
         $kela->update($validated);

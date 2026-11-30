@@ -16,6 +16,29 @@ class MasterDataTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_can_create_kelas_with_ruang(): void
+    {
+        $ruang = Ruang::create([
+            'kode_ruang' => 'R-101',
+            'nama_ruang' => 'Ruang Kelas 101',
+            'jenis' => 'Kelas',
+            'kapasitas' => 36,
+        ]);
+
+        $response = $this->post(route('kelas.store'), [
+            'nama_kelas' => 'X-IPA-1',
+            'tingkat' => 'X',
+            'jurusan' => 'MIPA',
+            'id_ruang' => $ruang->id_ruang,
+        ]);
+
+        $response->assertRedirect(route('kelas.index'));
+        $this->assertDatabaseHas('kelas', [
+            'nama_kelas' => 'X-IPA-1',
+            'id_ruang' => $ruang->id_ruang,
+        ]);
+    }
+
     public function test_can_create_and_read_ruang(): void
     {
         $response = $this->post(route('ruang.store'), [

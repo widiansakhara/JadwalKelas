@@ -95,6 +95,28 @@ class DatabaseSeeder extends Seeder
             Ruang::create($rd);
         }
 
+        // Hubungkan master kelas dengan ruang kelas yang sesuai
+        foreach (Kelas::all() as $kelas) {
+            $kodeRuang = match ($kelas->nama_kelas) {
+                'VII-A' => 'R-7A',
+                'VII-B' => 'R-7B',
+                'VII-C' => 'R-7C',
+                'VIII-A' => 'R-8A',
+                'VIII-B' => 'R-8B',
+                'VIII-C' => 'R-8C',
+                'IX-A' => 'R-9A',
+                'IX-B' => 'R-9B',
+                'IX-C' => 'R-9C',
+                'IX-D' => 'R-9D',
+                default => null,
+            };
+
+            if ($kodeRuang) {
+                $ruang = Ruang::where('kode_ruang', $kodeRuang)->first();
+                $kelas->update(['id_ruang' => $ruang?->id_ruang]);
+            }
+        }
+
         // 5. Master Mata Pelajaran (Kode 1 s/d 20 sesuai tabel jadwal)
         $mapelRaw = [
             1  => ['kode' => 'MP-01', 'nama' => "Al-Qur'an Hadist",              'jam' => 2],

@@ -34,5 +34,10 @@ class Ruang extends Model
     {
         return $this->hasMany(KegiatanSekolah::class, 'id_ruang', 'id_ruang');
     }
+
+    public function kelas(): HasMany
+    {
+        return $this->hasMany(Kelas::class, 'id_ruang', 'id_ruang');
+    }
 }
 

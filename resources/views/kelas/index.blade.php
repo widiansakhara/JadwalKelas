@@ -25,6 +25,7 @@
                         <th class="px-5 py-3">Nama Kelas</th>
                         <th class="px-5 py-3">Tingkat</th>
                         <th class="px-5 py-3">Jurusan / Program</th>
+                        <th class="px-5 py-3">Ruang Kelas</th>
                         <th class="px-5 py-3 text-right">Aksi</th>
                     </tr>
                 </thead>
@@ -39,6 +40,9 @@
                             </td>
                             <td class="px-5 py-3.5 text-xs font-semibold text-slate-700">Tingkat {{ $k->tingkat }}</td>
                             <td class="px-5 py-3.5 text-xs text-slate-600">{{ $k->jurusan }}</td>
+                            <td class="px-5 py-3.5 text-xs text-slate-600">
+                                {{ $k->ruang ? $k->ruang->kode_ruang . ' - ' . $k->ruang->nama_ruang : '-' }}
+                            </td>
                             <td class="px-5 py-3.5 text-right space-x-1">
                                 <a href="{{ route('jadwal-pelajaran.index', ['id_kelas' => $k->id_kelas]) }}" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 transition" title="Lihat Jadwal Kelas">
                                     <i class="fa-solid fa-table-list mr-1"></i> Jadwal
@@ -57,7 +61,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-8 text-center text-slate-400 text-sm">
+                            <td colspan="6" class="px-5 py-8 text-center text-slate-400 text-sm">
                                 Belum ada data kelas yang didaftarkan.
                             </td>
                         </tr>
